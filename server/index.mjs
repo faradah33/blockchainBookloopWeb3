@@ -7,8 +7,9 @@ try {
   if (error.code !== 'ENOENT') throw error;
 }
 
-const port = Number(process.env.BOOKLOOP_AUTH_PORT || 4174);
-const host = process.env.BOOKLOOP_AUTH_HOST || '127.0.0.1';
+const port = Number(process.env.PORT || process.env.BOOKLOOP_AUTH_PORT || 4174);
+const host = process.env.BOOKLOOP_AUTH_HOST
+  || (process.env.PORT ? '0.0.0.0' : '127.0.0.1');
 const server = createPhantomAuthServer();
 
 server.listen(port, host, () => {

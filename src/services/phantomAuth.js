@@ -1,3 +1,5 @@
+import { getApiRequestUrl } from './apiRequestUrl.js';
+
 const API_BASE_URL = (import.meta.env.VITE_BOOKLOOP_API_BASE_URL || '').replace(/\/$/, '');
 
 async function request(path, {
@@ -5,9 +7,13 @@ async function request(path, {
   body,
   unavailableMessage = 'Layanan verifikasi sedang tidak tersedia. Silakan coba lagi.',
 } = {}) {
+  const url = getApiRequestUrl(path, API_BASE_URL, {
+    production: import.meta.env.PROD,
+    pageOrigin: window.location.origin,
+  });
   let response;
   try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
+    response = await fetch(url, {
       method,
       credentials: 'include',
       headers: {

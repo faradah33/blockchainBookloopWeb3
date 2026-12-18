@@ -383,7 +383,7 @@ function corsHeaders(request, config) {
   return {
     'Access-Control-Allow-Origin': config.appOrigin,
     'Access-Control-Allow-Credentials': 'true',
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': `Content-Type, ${REQUEST_HEADER}`,
     'Access-Control-Max-Age': '600',
     Vary: 'Origin',

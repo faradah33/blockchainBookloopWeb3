@@ -1238,6 +1238,31 @@ test('rejects unapproved origins and requests without the CSRF header', async ()
   assert.equal(csrfResponse.status, 403);
 });
 
+test('allows credentialed DELETE preflights only from the configured app origin', async () => {
+  const response = await fetch(`${baseUrl}/api/buyer/cart/book-1`, {
+    method: 'OPTIONS',
+    headers: {
+      Origin: APP_ORIGIN,
+      'Access-Control-Request-Method': 'DELETE',
+      'Access-Control-Request-Headers': 'content-type,x-bookloop-request',
+    },
+  });
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get('access-control-allow-origin'), APP_ORIGIN);
+  assert.equal(response.headers.get('access-control-allow-credentials'), 'true');
+  assert.match(response.headers.get('access-control-allow-methods'), /\bDELETE\b/);
+
+  const rejected = await fetch(`${baseUrl}/api/buyer/cart/book-1`, {
+    method: 'OPTIONS',
+    headers: {
+      Origin: 'https://unexpected.example',
+      'Access-Control-Request-Method': 'DELETE',
+    },
+  });
+  assert.equal(rejected.status, 403);
+  assert.equal(rejected.headers.get('access-control-allow-origin'), null);
+});
+
 test('sets secure HttpOnly cookies when configured for production', async () => {
   const secureServer = await startServer({ ...config, cookieSecure: true });
   try {

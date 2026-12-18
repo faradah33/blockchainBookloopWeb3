@@ -25,6 +25,8 @@ the backend separately and set the repository Actions variable
 `BOOKLOOP_APP_ORIGIN` as `https://faradah33.github.io` and use secure
 cross-origin cookie settings. Keep `GROQ_API_KEY` on the backend only; never
 add it to a GitHub Actions variable exposed to the Vite build.
+For a step-by-step Node.js deployment with persistent SQLite storage, see
+[the backend deployment guide](docs/backend-deployment.md).
 
 ## Seller accounts, Phantom, and shared catalog
 
@@ -115,9 +117,10 @@ set the following values:
 - `BOOKLOOP_COOKIE_SECURE`: set `true` for HTTPS. If TLS terminates at a
   reverse proxy, also set `BOOKLOOP_TRUST_PROXY=true` and ensure it overwrites
   `X-Forwarded-Proto`.
-- `VITE_BOOKLOOP_API_BASE_URL`: optional public backend URL for a split-origin
-  deployment. Leave blank when `/api` is served through the same-origin
-  development or production reverse proxy.
+- `VITE_BOOKLOOP_API_BASE_URL`: public backend origin. It may be blank during
+  local Vite development when `/api` is served by the development proxy, but
+  is required for the GitHub Pages build. Set the GitHub Actions repository
+  variable `BOOKLOOP_API_BASE_URL` to the same HTTPS origin.
 - `GROQ_API_KEY`: optional backend-only Groq key. Leave it blank until Mao is
   configured. Never add this value to a `VITE_` variable, frontend code, or
   the database.

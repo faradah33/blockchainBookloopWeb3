@@ -32,6 +32,35 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install dependencies
         run: npm ci
+      - name: Validate backend API configuration
+        run: |
+          node --input-type=module <<'NODE'
+          const value = process.env.VITE_BOOKLOOP_API_BASE_URL;
+          if (!value) {
+            console.error('::error::Set the BOOKLOOP_API_BASE_URL repository variable to the HTTPS backend origin.');
+            process.exit(1);
+          }
+          let backend;
+          try {
+            backend = new URL(value);
+          } catch {
+            console.error('::error::BOOKLOOP_API_BASE_URL must be a valid HTTPS origin.');
+            process.exit(1);
+          }
+          if (
+            backend.protocol !== 'https:'
+            || backend.username
+            || backend.password
+            || backend.pathname !== '/'
+            || backend.search
+            || backend.hash
+            || backend.hostname === 'github.io'
+            || backend.hostname.endsWith('.github.io')
+          ) {
+            console.error('::error::BOOKLOOP_API_BASE_URL must be a backend HTTPS origin, not GitHub Pages or a URL path.');
+            process.exit(1);
+          }
+          NODE
       - name: Build site
         run: npm run build
       - name: Upload Pages artifact
