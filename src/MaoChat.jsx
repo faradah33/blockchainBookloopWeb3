@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import RoleCat from './BookloopMascot.jsx';
 import { BookCover } from './SellerDashboard.jsx';
+import { appPath } from './appPaths.js';
 import {
   createMaoConversation,
   deleteMaoConversation,
@@ -101,7 +102,10 @@ function BookRecommendations({ books, shops }) {
             {book.condition && <p className="mao-chat-book-meta">Kondisi: {book.condition}</p>}
             {(book.business || shopNames.get(book.shopId))
               && <p className="mao-chat-book-meta">Toko: {book.business || shopNames.get(book.shopId)}</p>}
-            <a className="mao-chat-book-link" href={`/book/${encodeURIComponent(book.digitalId || book.id)}`}>
+            <a
+              className="mao-chat-book-link"
+              href={appPath(`/book/${encodeURIComponent(book.digitalId || book.id)}`, import.meta.env.BASE_URL)}
+            >
               Lihat detail
             </a>
           </div>

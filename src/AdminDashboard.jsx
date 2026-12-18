@@ -11,6 +11,7 @@ import {
   updateAdminSellerStatus,
 } from './services/phantomAuth.js';
 import { BookCover } from './SellerDashboard.jsx';
+import { appPath } from './appPaths.js';
 import './AdminDashboard.css';
 
 const SECTIONS = [
@@ -403,7 +404,11 @@ function AdminDashboard({ admin, onLogout }) {
 
       <div className="admin-layout">
         <aside className="admin-sidebar" aria-label="Navigasi Admin">
-          <a className="admin-sidebar-brand" href="/management/admin" aria-label="BookLoop Admin">
+          <a
+            className="admin-sidebar-brand"
+            href={appPath('/management/admin', import.meta.env.BASE_URL)}
+            aria-label="BookLoop Admin"
+          >
             <span className="admin-brand-mark"><AdminIcon name="book" size={23} /></span>
             <span>Book<span>Loop</span><small>ADMIN CONSOLE</small></span>
           </a>

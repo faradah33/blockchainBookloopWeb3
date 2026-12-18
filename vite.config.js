@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     root: projectRoot,
+    base: mode === 'development' ? '/' : '/blockchainBookloopWeb3/',
     plugins: [react()],
     server: {
       proxy: {

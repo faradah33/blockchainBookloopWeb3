@@ -1,10 +1,26 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { appPath, stripBasePath } from '../src/appPaths.js';
 import { authorizedPage, userForPage } from '../src/roleRouting.js';
 
 const adminUser = { role: 'admin', email: 'admin@example.test' };
 const sellerUser = { role: 'seller', email: 'seller@example.test', shopId: 'shop-1' };
 const buyerUser = { role: 'buyer', email: 'buyer@example.test' };
+
+test('application routes respect the GitHub Pages base path', () => {
+  const baseUrl = '/blockchainBookloopWeb3/';
+
+  assert.equal(appPath('/', baseUrl), '/blockchainBookloopWeb3/');
+  assert.equal(appPath('/library', baseUrl), '/blockchainBookloopWeb3/library');
+  assert.equal(
+    stripBasePath('/blockchainBookloopWeb3/buyer/dashboard', baseUrl),
+    '/buyer/dashboard',
+  );
+  assert.equal(
+    stripBasePath('/blockchainBookloopWeb30/library', baseUrl),
+    '/blockchainBookloopWeb30/library',
+  );
+});
 
 test('Admin route prefers the Admin session when a Seller session also exists', () => {
   const users = { adminUser, sellerUser };

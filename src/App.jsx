@@ -37,6 +37,7 @@ import {
   verifySellerWalletSignature,
 } from './services/phantomAuth.js';
 import { ensureBookHashes } from './data/bookIdentity.js';
+import { appPath, stripBasePath } from './appPaths.js';
 import { authorizedPage, userForPage } from './roleRouting.js';
 import {
   collectUsedDemoHistoryHashes,
@@ -1295,17 +1296,18 @@ function BuyerLogin({ onBack, onLogin, sessionError = '' }) {
 }
 
 const PAGE_PATHS = {
-  home: '/',
-  library: '/library',
-  'buyer-login': '/buyer/login',
-  'buyer-dashboard': '/buyer/dashboard',
-  'management-login': '/management',
-  'admin-dashboard': '/management/admin',
-  'seller-dashboard': '/management/seller',
+  home: appPath('/', import.meta.env.BASE_URL),
+  library: appPath('/library', import.meta.env.BASE_URL),
+  'buyer-login': appPath('/buyer/login', import.meta.env.BASE_URL),
+  'buyer-dashboard': appPath('/buyer/dashboard', import.meta.env.BASE_URL),
+  'management-login': appPath('/management', import.meta.env.BASE_URL),
+  'admin-dashboard': appPath('/management/admin', import.meta.env.BASE_URL),
+  'seller-dashboard': appPath('/management/seller', import.meta.env.BASE_URL),
 };
 
 function pageFromPath(pathname) {
-  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+  const normalizedPath = stripBasePath(pathname, import.meta.env.BASE_URL)
+    .replace(/\/+$/, '') || '/';
   if (/^\/book\/[^/]+$/.test(normalizedPath)) return 'public-book';
   return Object.keys(PAGE_PATHS).find((page) => PAGE_PATHS[page] === normalizedPath) || 'home';
 }
@@ -2929,8 +2931,9 @@ function App() {
   }, []);
 
   const navigate = useCallback((nextPage, replace = false, direction = 'forward') => {
+    const currentRoutePath = stripBasePath(window.location.pathname, import.meta.env.BASE_URL);
     const nextPath = PAGE_PATHS[nextPage]
-      || (nextPage === 'public-book' && /^\/book\/[^/]+$/.test(window.location.pathname)
+      || (nextPage === 'public-book' && /^\/book\/[^/]+$/.test(currentRoutePath)
         ? window.location.pathname
         : '');
     if (!nextPath) throw new Error(`Rute BookLoop tidak dikenal: ${nextPage}`);
@@ -3445,7 +3448,7 @@ function App() {
       <footer className="footer">
         <span>© 2026 BookLoop by covencat</span>
         <a
-          href="/management"
+          href={PAGE_PATHS['management-login']}
           onClick={(event) => {
             event.preventDefault();
             navigate('management-login');

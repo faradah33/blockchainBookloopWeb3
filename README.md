@@ -10,6 +10,22 @@ Run the frontend:
 npm run dev
 ```
 
+## GitHub Pages
+
+The `faradah33/blockchainBookloopWeb3` repository deploys as a project site at
+`https://faradah33.github.io/blockchainBookloopWeb3/`. The `Deploy BookLoop to
+GitHub Pages` workflow builds the app, creates a `404.html` fallback for
+client-side routes, and publishes `dist`. Set the repository Pages source to
+GitHub Actions.
+
+GitHub Pages hosts only the frontend; it does not run BookLoop's Node backend.
+To enable authentication, catalog, orders, and Mao in the deployed site, host
+the backend separately and set the repository Actions variable
+`BOOKLOOP_API_BASE_URL` to its public HTTPS origin. Configure the backend
+`BOOKLOOP_APP_ORIGIN` as `https://faradah33.github.io` and use secure
+cross-origin cookie settings. Keep `GROQ_API_KEY` on the backend only; never
+add it to a GitHub Actions variable exposed to the Vite build.
+
 ## Seller accounts, Phantom, and shared catalog
 
 Seller login keeps the existing two-step flow: the backend verifies the

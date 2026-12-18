@@ -5,6 +5,7 @@ import { BOOK_CATEGORIES } from './data/simpulAksaraStore.js';
 import { DEMO_BOOK_HISTORY, findDemoBookHistory } from './data/demoBookHistory.js';
 import { ensureBookHashes } from './data/bookIdentity.js';
 import { buildMonthlyCategorySales, isCompletedSale } from './data/sellerAnalytics.js';
+import { appPath } from './appPaths.js';
 import RoleCat from './BookloopMascot.jsx';
 import { usePhantomWallet } from './usePhantomWallet.js';
 import {
@@ -1128,7 +1129,7 @@ export function PublicBookPage({ books, profile, transactions, digitalId }) {
   if (!book || !copy) {
     return (
       <main className="seller-public-page">
-        <a className="seller-secondary-button" href="/library">Kembali ke Library</a>
+        <a className="seller-secondary-button" href={appPath('/library', import.meta.env.BASE_URL)}>Kembali ke Library</a>
         <section className="seller-panel seller-public-record">
           <DashboardIcon kind="book" />
           <h1>Detail buku tidak ditemukan</h1>
@@ -1152,7 +1153,7 @@ export function PublicBookPage({ books, profile, transactions, digitalId }) {
   return (
     <main className="seller-public-page">
       <header className="seller-public-header">
-        <a href="/library" className="seller-secondary-button">← BookLoop Library</a>
+        <a href={appPath('/library', import.meta.env.BASE_URL)} className="seller-secondary-button">← BookLoop Library</a>
         <span className="dashboard-logo">Book<span>Loop.</span></span>
       </header>
       <section className="seller-public-record">
@@ -1825,7 +1826,10 @@ function OrdersPanel({ transactions }) {
 }
 
 function bookDetailUrl(digitalId) {
-  return new URL(`/book/${encodeURIComponent(digitalId)}`, window.location.origin).toString();
+  return new URL(
+    appPath(`/book/${encodeURIComponent(digitalId)}`, import.meta.env.BASE_URL),
+    window.location.origin,
+  ).toString();
 }
 
 function BlockchainPanel({ books, transactions = [] }) {
