@@ -1,0 +1,37 @@
+{
+  "name": "bookloop",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "auth:server": "node server/index.mjs",
+    "auth:hash-password": "node server/hashPassword.mjs",
+    "test:auth": "node --test tests/phantomAuth.test.mjs",
+    "test:catalog": "node --test tests/multishopCatalog.test.mjs",
+    "test:history": "node --test tests/demoBookHistory.test.mjs",
+    "test:analytics": "node --test tests/sellerAnalytics.test.mjs"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^3.2.1",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "vite": "^8.4.0"
+  }
+}

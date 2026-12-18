@@ -1,0 +1,95 @@
+.bookloop-page-transition {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.bookloop-transition-curtain {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, #321B50, #593785 60%, #7651A8);
+  animation: bookloop-curtain-sweep 900ms cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+
+.bookloop-transition-curtain.is-reverse {
+  animation-name: bookloop-curtain-sweep-reverse;
+}
+
+.bookloop-transition-cat {
+  position: absolute;
+  right: -24px;
+  bottom: 18%;
+  width: clamp(72px, 11vw, 112px);
+  height: auto;
+  filter: brightness(0) invert(1) drop-shadow(0 10px 18px rgba(27, 10, 48, 0.25));
+  transform-origin: 50% 90%;
+  animation: bookloop-cat-push 900ms ease-in-out both;
+}
+
+.bookloop-transition-cat.is-reverse {
+  right: auto;
+  left: -24px;
+  animation-name: bookloop-cat-push-reverse;
+}
+
+@keyframes bookloop-curtain-sweep {
+  0% {
+    transform: translateX(-101%);
+  }
+
+  43%,
+  57% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes bookloop-curtain-sweep-reverse {
+  0% {
+    transform: translateX(101%);
+  }
+
+  43%,
+  57% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-101%);
+  }
+}
+
+@keyframes bookloop-cat-push {
+  0%,
+  100% {
+    transform: translateY(8px) rotate(5deg);
+  }
+
+  42%,
+  57% {
+    transform: translateY(-5px) rotate(-5deg);
+  }
+}
+
+@keyframes bookloop-cat-push-reverse {
+  0%,
+  100% {
+    transform: translateY(8px) rotate(-5deg) scaleX(-1);
+  }
+
+  42%,
+  57% {
+    transform: translateY(-5px) rotate(5deg) scaleX(-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookloop-page-transition {
+    display: none;
+  }
+}
